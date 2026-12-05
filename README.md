@@ -1,5 +1,7 @@
 # Enterprise Mobility & Business Decision Intelligence
 
+**[Launch the interactive Streamlit dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/)** | [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
+
 ## Project Overview
 
 Enterprise Mobility & Business Decision Intelligence is an end-to-end analytics and business intelligence project designed to evaluate urban mobility performance, financial trends, operational efficiency and demand patterns.
@@ -9,6 +11,18 @@ Leveraging over **60.3 million publicly available trip records** from the New Yo
 The solution demonstrates how large-scale transportation data can be transformed into actionable business insights to support strategic planning, operational monitoring, pricing scenario evaluation and data-driven decision-making.
 
 Developed as an independent analytical case study, the project uses publicly available transportation data and explicitly distinguishes observed historical performance from hypothetical financial scenarios. It is not affiliated with, endorsed by or representative of any commercial ride-sharing company.
+
+## Data source and credits
+
+Source: New York City Taxi and Limousine Commission (NYC TLC), High Volume For-Hire Vehicle (HVFHV) Trip Records, January–March 2024.
+
+- [Official dataset and data dictionaries](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
+- [January 2024 Parquet](https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-01.parquet)
+- [February 2024 Parquet](https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-02.parquet)
+- [March 2024 Parquet](https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_2024-03.parquet)
+- [NYC website terms of use](https://www.nyc.gov/home/terms-of-use.page)
+
+Credit to NYC TLC for publishing the records submitted by transportation providers. TLC does not guarantee the accuracy or completeness of submitted records. This independent project publishes derived aggregate reporting outputs rather than redistributing raw trip records. See [data usage and limitations](docs/data-usage.md).
 
 ## Verified results
 - 60,303,866 trip records aggregated across January–March 2024.

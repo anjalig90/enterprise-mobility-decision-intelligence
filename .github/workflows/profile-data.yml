@@ -1,0 +1,21 @@
+name: Real data profiling
+on:
+  push:
+    paths:
+      - '.github/workflows/profile-data.yml'
+  workflow_dispatch:
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m src.ingest --month 2024-01 --limit 1000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: january-2024-profile
+          path: reports/profile_2024-01.json

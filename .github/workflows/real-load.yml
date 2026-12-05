@@ -35,3 +35,5 @@ jobs:
       - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/004_warehouse.sql -f sql/006_warehouse_test.sql -f sql/005_business_questions.sql
       - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/007_database_engineering.sql -f sql/008_engineering_test.sql -f sql/009_benchmark.sql
       - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/010_advanced_business.sql > /tmp/advanced-results.txt
+
+      - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/011_distribution_diagnostics.sql -f sql/012_statistical_diagnostics.sql > /tmp/statistical-results.txt

@@ -1,0 +1,55 @@
+name: Visual reporting previews
+on:
+  push:
+    paths:
+      - '.github/workflows/visual-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r dashboards/requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture locally running dashboard
+        run: |
+          mkdir -p docs/screenshots
+          streamlit run dashboards/app.py --server.headless true > /tmp/streamlit.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8501/_stcore/health && break; sleep 2; done
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          pages=['Executive','Financial performance','Provider comparison','Daily operations','Budget variance','Pricing simulator','Forecast evaluation','Experiment design','Data quality','Methodology']
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={'width':1600,'height':1100},device_scale_factor=1)
+              page.goto('http://localhost:8501')
+              page.get_by_text('Enterprise Mobility Decision Intelligence',exact=True).wait_for(timeout=60000)
+              for i,name in enumerate(pages):
+                  page.get_by_text(name,exact=True).first.click()
+                  page.wait_for_timeout(2500)
+                  assert page.locator('[data-testid="stException"]').count()==0
+                  page.screenshot(path=f'docs/screenshots/{i+1:02d}-{name.lower().replace(" ","-")}.png',full_page=True)
+              browser.close()
+          PY
+      - name: Render Office previews
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libreoffice-calc libreoffice-impress poppler-utils
+          mkdir -p /tmp/render docs/report-previews
+          libreoffice -env:UserInstallation=file:///tmp/lo-review --headless --convert-to pdf --outdir /tmp/render deliverables/executive.pptx deliverables/management.xlsx
+          test -s /tmp/render/executive.pdf
+          test -s /tmp/render/management.pdf
+          pdftoppm -scale-to 1400 -png /tmp/render/executive.pdf docs/report-previews/executive
+          pdftoppm -f 1 -l 1 -scale-to 1400 -png /tmp/render/management.pdf docs/report-previews/management-first-page
+      - name: Publish previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots docs/report-previews
+          git diff --cached --quiet || git commit -m "Publish dashboard screenshots and Office render previews"
+          git push

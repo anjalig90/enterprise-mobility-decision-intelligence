@@ -1,0 +1,24 @@
+name: Spark Delta lakehouse
+on:
+  push:
+    paths:
+      - 'lakehouse/**'
+      - '.github/workflows/lakehouse.yml'
+  workflow_dispatch:
+jobs:
+  spark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pip install -r requirements.txt -r lakehouse/requirements.txt
+      - run: python -m src.ingest --month 2024-01 --limit 1000000
+      - run: python lakehouse/pipeline.py --source data/fhvhv_2024-01.parquet --root /tmp/mobility-delta --month 2024-01 --limit 1000000
+      - run: python lakehouse/pipeline.py --source data/fhvhv_2024-01.parquet --root /tmp/mobility-delta --month 2024-01 --limit 1000000

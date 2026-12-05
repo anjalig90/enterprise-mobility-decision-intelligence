@@ -13,7 +13,7 @@ Independent NYC TLC public-data portfolio case study. No affiliation with ride-s
 
 | Deliverable | Access | Status |
 |---|---|---|
-| Streamlit — ten analytical pages | [Application code](dashboards/app.py) | Deployment pending |
+| Streamlit — ten analytical pages | [Open dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Application code](dashboards/app.py) | Deployment URL provided; live runtime verification pending |
 | Tableau — five dashboards | [Design specification](docs/tableau-dashboard.md) · [Public profile](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes) | Publication pending |
 | Excel management workbook | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Generated; visual review pending |
 | Executive PowerPoint | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Generated; visual review pending |

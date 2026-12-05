@@ -12,6 +12,28 @@ The solution demonstrates how large-scale transportation data can be transformed
 
 Developed as an independent analytical case study, the project uses publicly available transportation data and explicitly distinguishes observed historical performance from hypothetical financial scenarios. It is not affiliated with, endorsed by or representative of any commercial ride-sharing company.
 
+## Business objectives and questions addressed
+
+The objective is to transform public urban mobility records into decision-oriented analytics for executive reporting, finance, operations, pricing and demand planning.
+
+| Business area | Analytical question |
+|---|---|
+| Executive reporting | How do recorded trip volumes and fare values change month over month? |
+| Financial analytics | How do recorded fares and driver payments vary across periods and providers? |
+| FP&A | How does recorded fare value compare with an assumed flexible budget? |
+| Pricing | How do modeled price changes affect demand and operating results under stated assumptions? |
+| Operations | How do recorded wait times, trip durations and demand vary by time and zone in the limited warehouse dataset? |
+| Forecasting | Which evaluated model achieves the lowest chronological holdout error? |
+| Decision support | Which modeled price maximizes operating results subject to a minimum demand constraint? |
+| Data quality | Which missing values, negative fares and invalid timestamps require investigation? |
+| Data engineering | Can ingestion and aggregation reconcile source counts and support repeatable processing? |
+| Database performance | Does a covering index improve the measured analytical query? |
+| BI | How can observed metrics and modeled scenarios be communicated through interactive dashboards? |
+
+The full-quarter aggregation covers 60,303,866 records; detailed PostgreSQL and Spark validation uses a separate one-million-record subset. Pricing, costs, budgets and proposed experiments are hypothetical, not verified corporate outcomes or causal estimates.
+
+
+
 ## Data source and credits
 
 Source: New York City Taxi and Limousine Commission (NYC TLC), High Volume For-Hire Vehicle (HVFHV) Trip Records, January–March 2024.

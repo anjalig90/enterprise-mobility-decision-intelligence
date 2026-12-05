@@ -86,6 +86,8 @@ Final scope is Q1 2024, five Tableau dashboards, Streamlit, Excel, PowerPoint an
 
 [Explore all ten dashboard screenshots](docs/screenshots) · [Live Streamlit dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
 
+[Tableau screenshot gallery](docs/tableau-screenshots) — screenshots pending capture.
+
 ## Download executive reports
 - [Excel workbook](deliverables/management.xlsx)
 - [PowerPoint presentation](deliverables/executive.pptx)

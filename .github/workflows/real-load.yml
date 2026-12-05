@@ -1,0 +1,34 @@
+name: Real PostgreSQL load
+on:
+  push:
+    paths:
+      - '.github/workflows/real-load.yml'
+  workflow_dispatch:
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGPASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt 'psycopg[binary]>=3.1,<4'
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: python -m src.ingest --month 2024-01 --limit 1000000
+      - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/001_schema.sql -f sql/003_analytics.sql
+      - run: python -m src.load_postgres --month 2024-01 --dsn 'postgresql://postgres:test@localhost/postgres'
+      - run: python -m src.load_postgres --month 2024-01 --dsn 'postgresql://postgres:test@localhost/postgres'
+      - run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'SELECT * FROM mobility.quality_summary' -c 'SELECT * FROM mobility.provider_performance'
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'ANALYZE mobility.trip' -c "EXPLAIN (ANALYZE, BUFFERS) SELECT sum(base_fare) FROM mobility.trip WHERE pickup_at >= '2024-01-01' AND pickup_at < '2024-01-02'"

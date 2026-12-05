@@ -1,0 +1,97 @@
+{
+  "actual_and_labeled_budget": [
+    {
+      "month": "2024-01",
+      "trips": 19663930,
+      "base_fare": 471132933.49,
+      "driver_pay": 359242194.9,
+      "fare_less_pay": 111890738.59,
+      "average_fare": 23.959245862347963,
+      "average_pay": 18.269094473993754,
+      "illustrative_flexible_fare_budget": 491598250,
+      "illustrative_budget_variance": -20465316.50999999
+    },
+    {
+      "month": "2024-02",
+      "trips": 19359148,
+      "base_fare": 469819612.74,
+      "driver_pay": 369237156.78,
+      "fare_less_pay": 100582455.96,
+      "average_fare": 24.268609999778917,
+      "average_pay": 19.073006558966334,
+      "fare_change": -1313320.75,
+      "volume_effect": -7302346.872418137,
+      "rate_mix_effect": 5989026.122418137,
+      "illustrative_flexible_fare_budget": 483978700,
+      "illustrative_budget_variance": -14159087.25999999
+    },
+    {
+      "month": "2024-03",
+      "trips": 21280788,
+      "base_fare": 543677280.77,
+      "driver_pay": 416144329.02,
+      "fare_less_pay": 127532951.75,
+      "average_fare": 25.5477983601923,
+      "average_pay": 19.554930438666087,
+      "fare_change": 73857668.02999997,
+      "volume_effect": 46635531.71997516,
+      "rate_mix_effect": 27222136.310024813,
+      "illustrative_flexible_fare_budget": 532019700,
+      "illustrative_budget_variance": 11657580.76999998
+    }
+  ],
+  "scenario_assumptions": {
+    "trips": 50000,
+    "fare": 25,
+    "variable": 17,
+    "fixed": 100000,
+    "elasticity": -1.2
+  },
+  "scenarios": [
+    {
+      "price_change": -0.1,
+      "modeled_trips": 56738.649311118614,
+      "modeled_fare": 22.5,
+      "modeled_revenue": 1276619.6095001688,
+      "modeled_contribution": 312062.57121115236,
+      "modeled_operating_result": 212062.57121115236,
+      "break_even_trips": 18181.81818181818
+    },
+    {
+      "price_change": -0.05,
+      "modeled_trips": 53174.28733252295,
+      "modeled_fare": 23.75,
+      "modeled_revenue": 1262889.32414742,
+      "modeled_contribution": 358926.4394945299,
+      "modeled_operating_result": 258926.4394945299,
+      "break_even_trips": 14814.814814814816
+    },
+    {
+      "price_change": 0,
+      "modeled_trips": 50000.0,
+      "modeled_fare": 25,
+      "modeled_revenue": 1250000.0,
+      "modeled_contribution": 400000.0,
+      "modeled_operating_result": 300000.0,
+      "break_even_trips": 12500.0
+    },
+    {
+      "price_change": 0.05,
+      "modeled_trips": 47156.63915651725,
+      "modeled_fare": 26.25,
+      "modeled_revenue": 1237861.777858578,
+      "modeled_contribution": 436198.9121977846,
+      "modeled_operating_result": 336198.9121977846,
+      "break_even_trips": 10810.81081081081
+    },
+    {
+      "price_change": 0.1,
+      "modeled_trips": 44596.29526028474,
+      "modeled_fare": 27.500000000000004,
+      "modeled_revenue": 1226398.1196578306,
+      "modeled_contribution": 468261.10023299,
+      "modeled_operating_result": 368261.10023299,
+      "break_even_trips": 9523.809523809521
+    }
+  ]
+}

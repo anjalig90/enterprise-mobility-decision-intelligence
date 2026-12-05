@@ -9,6 +9,50 @@ Independent NYC TLC public-data portfolio case study. No affiliation with ride-s
 - [Forecast evaluation](docs/validation/ml-results.md): random forest MAE 22,688 trips versus naive 68,189 on 19 retrospective holdout days; not a future guarantee.
 - [Architecture and ERD](docs/architecture.md).
 
+## How the system works
+
+```mermaid
+flowchart TD
+ A[Official TLC Parquet] --> B[PyArrow historical aggregation]
+ A --> C[PostgreSQL ingestion]
+ A --> D[Spark Bronze]
+ D --> E[Delta Silver]
+ E --> F[Delta Gold]
+ C --> G[Warehouse views]
+ G --> H[150 SQL queries]
+ B --> I[Finance and forecasting]
+ I --> J[Excel and PowerPoint]
+ I --> K[Streamlit and API]
+ I --> L[BI extracts]
+```
+```mermaid
+erDiagram
+ INGESTION_BATCH ||--o{ TRIP : contains
+ PROVIDER ||--o{ TRIP : serves
+ ZONE ||--o{ TRIP : pickup
+ ZONE ||--o{ TRIP : dropoff
+ INGESTION_BATCH {
+ bigint batch_id PK
+ date source_month
+ text source_sha256 UK
+ }
+ TRIP {
+ bigint batch_id PK,FK
+ bigint source_row PK
+ text provider_code FK
+ integer pickup_zone FK
+ integer dropoff_zone FK
+ }
+ PROVIDER {
+ text license_code PK
+ }
+ ZONE {
+ integer zone_id PK
+ }
+```
+PostgreSQL and Spark independently validated on one million records; PyArrow historical aggregation processed 60.3M. API serves generated files, not live database. No Databricks workspace execution claimed.
+
+
 ## Dashboards and executive reporting
 
 | Deliverable | Access | Status |

@@ -1,0 +1,29 @@
+name: Publish aggregate reports
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47462720751
+          github-token: ${{ github.token }}
+          path: /tmp/verified-reports
+      - name: Publish allowlisted aggregate files
+        run: |
+          mkdir -p historical
+          for name in daily_bi.csv finance.json decision.json; do
+            file=$(find /tmp/verified-reports -type f -name "$name" -print -quit)
+            test -n "$file"
+            cp "$file" "historical/$name"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f historical/daily_bi.csv historical/finance.json historical/decision.json
+          git diff --cached --quiet || git commit -m "Publish aggregate-only reporting release"
+          git push

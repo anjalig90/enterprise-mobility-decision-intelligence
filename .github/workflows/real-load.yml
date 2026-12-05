@@ -33,3 +33,4 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'SELECT * FROM mobility.quality_summary' -c 'SELECT * FROM mobility.provider_performance'
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'ANALYZE mobility.trip' -c "EXPLAIN (ANALYZE, BUFFERS) SELECT sum(base_fare) FROM mobility.trip WHERE pickup_at >= '2024-01-01' AND pickup_at < '2024-01-02'"
       - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/004_warehouse.sql -f sql/006_warehouse_test.sql -f sql/005_business_questions.sql
+      - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f sql/007_database_engineering.sql -f sql/008_engineering_test.sql -f sql/009_benchmark.sql

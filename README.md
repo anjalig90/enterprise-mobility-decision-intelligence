@@ -13,10 +13,10 @@ Independent NYC TLC public-data portfolio case study. No affiliation with ride-s
 
 | Deliverable | Access | Status |
 |---|---|---|
-| Streamlit — ten analytical pages | [Open dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Application code](dashboards/app.py) | Deployment URL provided; live runtime verification pending |
-| Tableau — five dashboards | [Design specification](docs/tableau-dashboard.md) · [Public profile](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes) | Publication pending |
-| Excel management workbook | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Generated; visual review pending |
-| Executive PowerPoint | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Generated; visual review pending |
+| Streamlit — ten analytical pages | [Open dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Application code](dashboards/app.py) | 10 application tests passed; hosted runtime not independently verified |
+| Tableau — five dashboards | [Design specification](docs/tableau-dashboard.md) · [Public profile](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes) | Published per owner; individual visualization URL pending |
+| Excel management workbook | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Published; structural checks passed |
+| Executive PowerPoint | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Published; structural checks passed |
 
 ### Run the dashboard locally
 ```sh
@@ -35,3 +35,44 @@ Run from repository root. No raw data download required. For free Streamlit Comm
 
 ## Scope and limitations
 Final scope is Q1 2024, five Tableau dashboards, Streamlit, Excel, PowerPoint and screenshots. Native Power BI and hosted Databricks are outside final scope. Raw data is not redistributed. Passenger base fares are not corporate revenue; fare less driver pay is not profit. Costs, elasticity and experiments are hypothetical. Source: [NYC TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+
+## Dashboard gallery
+
+[Live Streamlit application](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
+
+### Executive
+![Executive](docs/screenshots/01-executive.png)
+
+### Financial performance
+![Financial performance](docs/screenshots/02-financial-performance.png)
+
+### Provider comparison
+![Provider comparison](docs/screenshots/03-provider-comparison.png)
+
+### Daily operations
+![Daily operations](docs/screenshots/04-daily-operations.png)
+
+### Budget variance
+![Budget variance](docs/screenshots/05-budget-variance.png)
+
+### Pricing simulator
+![Pricing simulator](docs/screenshots/06-pricing-simulator.png)
+
+### Forecast evaluation
+![Forecast evaluation](docs/screenshots/07-forecast-evaluation.png)
+
+### Experiment design
+![Experiment design](docs/screenshots/08-experiment-design.png)
+
+### Data quality
+![Data quality](docs/screenshots/09-data-quality.png)
+
+### Methodology
+![Methodology](docs/screenshots/10-methodology.png)
+
+## Download executive reports
+- [Excel workbook](deliverables/management.xlsx)
+- [PowerPoint presentation](deliverables/executive.pptx)
+- [Rendered Office previews](docs/report-previews)
+
+Screenshots captured from the locally running Streamlit application. Office previews generated; human visual review pending.

@@ -1,0 +1,32 @@
+name: Final report polish
+on:
+  push:
+    paths: ['.github/workflows/final-report-polish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pandas xlsxwriter python-pptx
+      - run: python src/export_reports.py
+      - run: |
+          mkdir -p deliverables
+          cp historical/management.xlsx historical/executive.pptx deliverables/
+          python - <<'PY'
+          import zipfile
+          from pptx import Presentation
+          p=Presentation('deliverables/executive.pptx')
+          assert len(p.slides)==6
+          t=' '.join(s.text for s in p.slides[3].shapes if s.has_text_frame)
+          assert 'MAE' in t and 'RMSE' in t and "{'naive'" not in t
+          with zipfile.ZipFile('deliverables/management.xlsx') as z:
+              assert b'<c:min val="0"' in z.read('xl/charts/chart1.xml')
+              assert all(f'xl/worksheets/sheet{i}.xml' in z.namelist() for i in range(1,6))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add deliverables/management.xlsx deliverables/executive.pptx
+          git diff --cached --quiet || (git commit -m 'Publish corrected executive reports' && git push)

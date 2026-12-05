@@ -1,0 +1,2 @@
+# SQL execution validation
+All 150 business and diagnostic SQL statements executed successfully with ON_ERROR_STOP=1 against the one-million-row PostgreSQL load. Run: https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47464406091. Execution success does not independently prove every business interpretation. Queries include repeated analytical patterns across dimensions.

@@ -1,0 +1,6 @@
+# Business requirements
+Scope: executive KPIs; financial planning and reconciliation; pricing and yield; operations and capacity; geographic analysis; statistical inference; simulated experiments; forecasting; optimization; scenario modeling; data engineering; BI; governance; support; project management; database engineering; database release/testing; database-backed API.
+
+Phase 1 acceptance: source provenance, checksum, schema validation, exact source and processed row counts, null counts, automated tests. Phase 2: PostgreSQL normalized reference tables and trip fact, migrations, constraints and reconciled aggregates. Phase 3: monthly Spark/Delta processing, chronological validation and reproducible analytics. Phase 4: dashboards, decision models, API, performance tests and documentation.
+
+KPIs: completed recorded trips (row count after validation), sum of base passenger fare (not corporate revenue), sum of driver pay, wait time where request and pickup timestamps are valid, trip distance, duration, fare per mile with positive distance. Capacity, budgets, costs and experiments are explicitly modeled. No customer or driver identifiers are assumed. No paid subscriptions. Native Power BI is conditional on free Windows access.

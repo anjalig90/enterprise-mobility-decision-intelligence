@@ -147,4 +147,4 @@ Final scope is Q1 2024, five Tableau dashboards, Streamlit, Excel, PowerPoint an
 - [PowerPoint presentation](deliverables/executive.pptx)
 - [Rendered Office previews](docs/report-previews)
 
-Screenshots captured from the locally running Streamlit application. Office previews generated; human visual review pending.
+Streamlit screenshots were captured locally. Tableau screenshots were refreshed from the published views and visually inspected. Excel and PowerPoint were subsequently corrected and republished; the existing Office previews show the earlier versions. See [final release verification](docs/validation/final-review.md).

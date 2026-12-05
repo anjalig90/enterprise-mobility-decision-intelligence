@@ -1,6 +1,14 @@
 # Enterprise Mobility & Business Decision Intelligence
 
-Independent NYC TLC public-data portfolio case study. No affiliation with ride-sharing companies.
+## Project Overview
+
+Enterprise Mobility & Business Decision Intelligence is an end-to-end analytics and business intelligence project designed to evaluate urban mobility performance, financial trends, operational efficiency and demand patterns.
+
+Leveraging over **60.3 million publicly available trip records** from the New York City Taxi and Limousine Commission (NYC TLC), the project integrates data engineering, relational database management, dimensional modeling, advanced SQL analytics, financial planning, predictive modeling and interactive business intelligence dashboards.
+
+The solution demonstrates how large-scale transportation data can be transformed into actionable business insights to support strategic planning, operational monitoring, pricing scenario evaluation and data-driven decision-making.
+
+Developed as an independent analytical case study, the project uses publicly available transportation data and explicitly distinguishes observed historical performance from hypothetical financial scenarios. It is not affiliated with, endorsed by or representative of any commercial ride-sharing company.
 
 ## Verified results
 - 60,303,866 trip records aggregated across January–March 2024.

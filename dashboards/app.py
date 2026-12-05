@@ -10,7 +10,7 @@ if not (root/'finance.json').exists():
     st.info('Generate historical aggregates and finance reports before launching.'); st.stop()
 f=json.loads((root/'finance.json').read_text())
 d=pd.DataFrame(f['actual_and_labeled_budget']).set_index('month')
-raw=pd.DataFrame([dict(source_month=p.stem,**x) for p in sorted(root.glob('2024-*.json')) for x in json.loads(p.read_text())['daily']])
+raw=pd.read_csv(root/'daily_bi.csv',dtype={'source_month':str,'date':str,'provider':str}) if (root/'daily_bi.csv').exists() else pd.DataFrame([dict(source_month=p.stem,**x) for p in sorted(root.glob('2024-*.json')) for x in json.loads(p.read_text())['daily']])
 if raw.empty: st.error('Daily aggregates unavailable'); st.stop()
 months=st.sidebar.multiselect('Source month',sorted(raw.source_month.unique()),default=sorted(raw.source_month.unique()))
 providers=st.sidebar.multiselect('Provider license',sorted(raw.provider.unique()),default=sorted(raw.provider.unique()))

@@ -1,0 +1,3 @@
+# Verified decision support results
+Workflow: https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751
+60,303,866 source records. Rolling one-step holdout March 13–31 2024 (19 dates). MAE/RMSE: naive 68189.42/81737.97; weekly 33487/51300.79; rolling7 59006.06/76814.84. Weekly MAE improvement 50.9%. This is a retrospective baseline comparison, not a prospective guarantee. Hypothetical constrained price grid optimum +9%, modeled trips 45087.71, modeled operating result $362149.06 versus $300000 baseline. Assumed elasticity -1.2, not estimated. Proposed experiment 3842 per arm approximate, not executed. Excel/PPT generation and API/Streamlit smoke tests passed; visual inspection and native BI remain pending.

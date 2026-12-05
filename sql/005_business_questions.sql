@@ -4,7 +4,7 @@ SELECT *,trips-lag(trips) OVER(ORDER BY date_key) AS change FROM d ORDER BY date
 -- 2. Provider fare and payment comparison (not corporate profit)
 SELECT provider_key,count(*) trips,sum(base_fare) gross_fare,sum(driver_pay) driver_pay FROM warehouse.fact_trip GROUP BY 1;
 -- 3. Peak pickup hours
-SELECT extract(hour from pickup_at) hour,count(*) trips FROM warehouse.fact_trip GROUP BY 1 ORDER BY trips DESC;
+SELECT extract(hour from pickup_at) AS pickup_hour,count(*) trips FROM warehouse.fact_trip GROUP BY 1 ORDER BY trips DESC;
 -- 4. Zone ranking
 WITH z AS (SELECT pickup_zone_key,count(*) trips FROM warehouse.fact_trip GROUP BY 1)
 SELECT *,dense_rank() OVER(ORDER BY trips DESC) AS demand_rank FROM z;

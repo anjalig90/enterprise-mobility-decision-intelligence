@@ -82,37 +82,9 @@ Final scope is Q1 2024, five Tableau dashboards, Streamlit, Excel, PowerPoint an
 
 ## Dashboard gallery
 
-[Live Streamlit application](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
+![Executive dashboard](docs/screenshots/01-executive.png)
 
-### Executive
-![Executive](docs/screenshots/01-executive.png)
-
-### Financial performance
-![Financial performance](docs/screenshots/02-financial-performance.png)
-
-### Provider comparison
-![Provider comparison](docs/screenshots/03-provider-comparison.png)
-
-### Daily operations
-![Daily operations](docs/screenshots/04-daily-operations.png)
-
-### Budget variance
-![Budget variance](docs/screenshots/05-budget-variance.png)
-
-### Pricing simulator
-![Pricing simulator](docs/screenshots/06-pricing-simulator.png)
-
-### Forecast evaluation
-![Forecast evaluation](docs/screenshots/07-forecast-evaluation.png)
-
-### Experiment design
-![Experiment design](docs/screenshots/08-experiment-design.png)
-
-### Data quality
-![Data quality](docs/screenshots/09-data-quality.png)
-
-### Methodology
-![Methodology](docs/screenshots/10-methodology.png)
+[Explore all ten dashboard screenshots](docs/screenshots) · [Live Streamlit dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
 
 ## Download executive reports
 - [Excel workbook](deliverables/management.xlsx)

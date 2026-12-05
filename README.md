@@ -102,9 +102,19 @@ PostgreSQL and Spark independently validated on one million records; PyArrow his
 | Deliverable | Access | Status |
 |---|---|---|
 | Streamlit — ten analytical pages | [Open dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Application code](dashboards/app.py) | 10 application tests passed; hosted runtime not independently verified |
-| Tableau — five dashboards | [Design specification](docs/tableau-dashboard.md) · [Public profile](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes) | Published per owner; individual visualization URL pending |
+| Tableau — five dashboards | [Open Tableau workbook](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/ExecutivePerformance#1) · [Dashboard guide](docs/tableau-dashboard.md) | Published and verified in the public viewer |
 | Excel management workbook | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Published; structural checks passed |
 | Executive PowerPoint | [Reporting artifact](https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47462720751/artifacts/15907067798) | Published; structural checks passed |
+
+### Tableau Public dashboards
+
+| Tableau Public dashboard | Coverage | Screenshot |
+|---|---|---|
+| [Executive Performance](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/ExecutivePerformance#1) | Historical daily trips, full-quarter KPIs, provider and service-date filters | [Screenshot](docs/tableau-screenshots/executive-performance.jpg) |
+| [Financial Analytics & FP&A](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/FinancialAnalyticsFPA?showOnboarding=true) | Historical base fares and driver payments, weighted fare, and illustrative budget context | [Screenshot](docs/tableau-screenshots/financial-analytics.jpg) |
+| [Demand Forecasting](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/DemandForecasting?showOnboarding=true) | Observed holdout demand and three retrospective baseline predictions | [Screenshot](docs/tableau-screenshots/demand-forecasting.jpg) |
+| [Pricing & Decision Support](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/PricingDecisionSupport?showOnboarding=true) | Hypothetical price grid, modeled operating result, modeled trips, and demand constraint | [Screenshot](docs/tableau-screenshots/pricing-decision-support.jpg) |
+| [Data Quality & Governance](https://public.tableau.com/app/profile/anjali.manju.gowda/viz/EnterpriseMobilityBusinessDecisionIntelligence/DataQualityGovernance?showOnboarding=true) | Historical completeness checks, source-month alignment check, and provider filter | [Screenshot](docs/tableau-screenshots/data-quality-governance.jpg) |
 
 ### Run the dashboard locally
 ```sh
@@ -130,7 +140,7 @@ Final scope is Q1 2024, five Tableau dashboards, Streamlit, Excel, PowerPoint an
 
 [Explore all ten dashboard screenshots](docs/screenshots) · [Live Streamlit dashboard](https://enterprise-mobility-decision-intelligence.streamlit.app/) · [Tableau Public portfolio](https://public.tableau.com/app/profile/anjali.manju.gowda/vizzes)
 
-[Tableau screenshot gallery](docs/tableau-screenshots) — screenshots pending capture.
+[Tableau screenshot gallery](docs/tableau-screenshots) · [Tableau workbook and validation notes](docs/tableau-dashboard.md)
 
 ## Download executive reports
 - [Excel workbook](deliverables/management.xlsx)

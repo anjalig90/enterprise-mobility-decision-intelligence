@@ -1,0 +1,2 @@
+# Aggregate demand model validation
+Run https://github.com/anjalig90/enterprise-mobility-decision-intelligence/actions/runs/47463891866 succeeded. 65 training rows, 19 test rows. Ridge MAE 29047.66 RMSE 42415.63; random forest MAE 22688.12 RMSE 32844.09; weekly baseline MAE 33487 RMSE 51300.79. Random forest reduced MAE 32.2% versus weekly and 66.7% versus earlier naive baseline. Fixed training, observed historical lags, rolling one-step holdout. Small sample, no future guarantee or causal claims.
